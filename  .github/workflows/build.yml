@@ -15,7 +15,11 @@ jobs:
         with:
           gradle-version: '8.7'
       - name: Unzip project
-        run: unzip -q Jarvis-Android.zip
+        run: |
+          ls -la
+          Z="$(ls -t *.zip | head -n 1)"
+          echo "using: $Z"
+          unzip -q "$Z"
       - name: Apply custom logo
         run: |
           if [ -f logo.png ]; then
@@ -24,7 +28,6 @@ jobs:
             mkdir -p $R/mipmap-xxxhdpi
             cp logo.png $R/mipmap-xxxhdpi/ic_launcher.png
             cp logo.png $R/mipmap-xxxhdpi/ic_launcher_round.png
-            echo "custom logo applied"
           fi
       - name: Build debug APK
         working-directory: Jarvis
