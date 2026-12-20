@@ -16,6 +16,16 @@ jobs:
           gradle-version: '8.7'
       - name: Unzip project
         run: unzip -q Jarvis-Android.zip
+      - name: Apply custom logo
+        run: |
+          if [ -f logo.png ]; then
+            R=Jarvis/app/src/main/res
+            rm -rf $R/mipmap-anydpi-v26
+            mkdir -p $R/mipmap-xxxhdpi
+            cp logo.png $R/mipmap-xxxhdpi/ic_launcher.png
+            cp logo.png $R/mipmap-xxxhdpi/ic_launcher_round.png
+            echo "custom logo applied"
+          fi
       - name: Build debug APK
         working-directory: Jarvis
         run: gradle assembleDebug --no-daemon
